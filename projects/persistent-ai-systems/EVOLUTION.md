@@ -1,10 +1,28 @@
 # Persistent AI Systems — Engineering Evolution
 
 > **Project status:** Active development  
-> **Latest update:** October 2026 — Persistence V3  
+> **Latest update:** December 2026 — Hosted verification and bounded recovery  
 > **Scope:** Personal, AI-assisted engineering project. The canonical implementation and operational records remain private.
 
 This log records changes to the system after the [original case study](README.md). The earlier design, its tests, and its limitations remain part of the record. New entries document what prompted a change, what was implemented, what was tested, and what still needs work.
+
+## December 2026 — Hosted Verification and Bounded Recovery
+
+**Status:** Automated read-only verification operational through a hosted AI tool integration. Broader cross-provider recovery and semantic memory remain separate research objectives.
+
+The October startup-verification integration gap has advanced. A hosted AI session can now invoke the deterministic verifier through an MCP interface, receive the verified project bootstrap, current state and active work handoff, and proceed only on a successful result. The verifier anchors its reads to an identified repository revision and checks publication history before returning the current state. The language model does not decide that an unverified repository is authoritative.
+
+A bounded historical checkpoint reduces the routine verification workload while preserving checks of subsequent publications. Unresolved or inconsistent publication evidence prevents normal continuation rather than causing a silent fallback to remembered conversation context.
+
+### Directly observed December result
+
+On December 10, 2026, a hosted session invoked the verifier and received a successful read-only verification result, including the repository revision, current handoff and zero writes. This is an observed integration result, not a claim of a complete independent audit of the verifier's code or all historical operations.
+
+### Engineering significance
+
+The work separates reasoning, durable state, and verification. An AI session can resume current technical work from reviewed evidence instead of relying on the model to recall the entire project history. Runtime and model selection are addressed in the [local inference platform](../local-ai-inference-platform/README.md); a verified state handoff does not imply that every model can use the same tools or recover equivalent working context.
+
+Remaining work includes broader cross-model recovery tests, additional failure-path testing, conversation archive reconciliation and a separate semantic memory layer. The prior October results and limitations below are retained as historical records. Private implementation details, canonical project identifiers, security configuration and raw operational records are excluded.
 
 ## October 2026 — Persistence V3: Incremental State Updates and Controlled Publishing
 
